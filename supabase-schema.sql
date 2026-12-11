@@ -20,3 +20,5 @@ drop policy if exists "Users manage their own playlists" on public.playlists;
 create policy "Users manage their own playlists" on public.playlists for all to authenticated using (auth.uid()=user_id) with check (auth.uid()=user_id);
 drop policy if exists "Users manage their own videos" on public.videos;
 create policy "Users manage their own videos" on public.videos for all to authenticated using (auth.uid()=user_id) with check (auth.uid()=user_id and exists(select 1 from public.playlists p where p.id=playlist_id and p.user_id=auth.uid()));
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.playlists, public.videos TO authenticated;
