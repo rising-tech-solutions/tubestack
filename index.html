@@ -16,7 +16,7 @@
 <script>
 const SUPABASE_URL='https://avvcfaudzdciapeancdx.supabase.co',SUPABASE_ANON_KEY='sb_publishable_BW5d4R0gM7izRHKoF8Zjag_RaFk50HE';
 const ready=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY';
-const db=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null,$=s=>document.querySelector(s),$=s=>document.querySelectorAll(s);
+const db=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null,$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 let playlists=[],user=null,activePlaylist=null,filter='all',sortNewest=true,authMode='signin';
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
