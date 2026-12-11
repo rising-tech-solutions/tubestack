@@ -14,7 +14,7 @@
 <div class="modal-backdrop" id="detailModal"><div class="modal"><div class="modal-head"><div><h2 id="detailTitle">Playlist</h2><p id="detailDesc"></p></div><button class="close" data-close="detailModal">x</button></div><div class="detail-info"><span id="detailCategory"></span><span id="detailProgress"></span></div><div class="video-list" id="videoList"></div><div class="detail-actions"><button class="secondary" id="addVideoBtn">+ Add video</button><button class="secondary" id="editPlaylistBtn">Edit playlist</button><button class="secondary danger" id="deletePlaylistBtn">Delete</button></div><div class="field" id="addVideoFields" style="display:none"><label>Video title</label><input id="newVideoTitle" placeholder="Video name"><label style="margin-top:10px">YouTube link</label><input id="newVideoUrl" type="url" placeholder="https://youtube.com/watch?v=..."><div class="modal-actions"><button class="secondary" id="cancelVideo" type="button">Cancel</button><button class="primary" id="saveVideo" type="button">Add to playlist</button></div></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL='YOUR_SUPABASE_URL',SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL='https://avvcfaudzdciapeancdx.supabase.co',SUPABASE_ANON_KEY='sb_publishable_BW5d4R0gM7izRHKoF8Zjag_RaFk50HE';
 const ready=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY';
 const db=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null,$=s=>document.querySelector(s),$=s=>document.querySelectorAll(s);
 let playlists=[],user=null,activePlaylist=null,filter='all',sortNewest=true,authMode='signin';
