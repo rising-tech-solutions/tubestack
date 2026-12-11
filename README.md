@@ -1,11 +1,17 @@
 # TubeStack
 
-TubeStack helps anyone organize YouTube videos into personal playlists. Make collections for hobbies, recipes, workouts, travel ideas, music, tutorials, favorite creators, or anything else you want to watch later.
+TubeStack lets anyone organize YouTube links into personal playlists. User accounts and playlists are stored with Supabase.
 
-## Run it
+## Setup Supabase
 
-1. Open this folder in Visual Studio Code.
-2. Open `index.html` in a browser, or use the VS Code Live Server extension.
-3. Create a playlist and add YouTube video links from its playlist page.
+1. Create a Supabase project at https://supabase.com/dashboard.
+2. Open SQL Editor, create a query, paste all of supabase-schema.sql, then click Run.
+3. Open Project Settings > API. Copy Project URL and anon/public (publishable) key.
+4. In index.html, replace YOUR_SUPABASE_URL and YOUR_SUPABASE_ANON_KEY near the end of the file with those two values.
+5. In Authentication > URL Configuration, add https://rising-tech-solutions.github.io/tubestack/ to Site URL and Redirect URLs.
+6. Commit and push index.html, README.md, and supabase-schema.sql to GitHub. GitHub Pages will redeploy the site.
+7. Open the website and create an account. Confirm the email if Supabase asks.
 
-No install or API key is required. Playlists and watch progress are stored in the browser on the current device. This prototype uses video links and YouTube search suggestions; it does not access YouTube's private data or automatically import existing playlists. A production release with accounts and synced data would need a backend such as Supabase. Keep any YouTube Data API key on the server.
+Only use the anon/public key in the browser. Never expose the service_role key. Row Level Security restricts users to their own playlists and videos.
+
+TubeStack stores links and watch status. It does not download or automatically import YouTube videos.
